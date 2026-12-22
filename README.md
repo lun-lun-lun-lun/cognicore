@@ -1,0 +1,2 @@
+# cognicore
+Cognitive cores.
