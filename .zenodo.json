@@ -1,0 +1,24 @@
+{
+  "title": "CogniCore: 0-SGD Rayleigh Cloud Detachment, Sub-1 GB Epistemic Cores, and Scale-Dependent Routing Boundaries Across 1.5B-30.5B LLMs",
+  "description": "Open-source mechanistic interpretability and compact epistemic agent research library evaluating 0-SGD generalized-Rayleigh factual subspace detachment (<1% hidden dimensions, 0 extra inference params, 1.00x latency) across 6 pretrained LLMs spanning 5 architectures and 20x scale (1.5B to 30.5B 128-expert MoE) on 5 official public benchmarks (WikiText-2, ARC-Challenge, open-ended GSM8K, open-ended PopQA, CounterFact) plus a 152-item zero-overlap suite. Includes exact joint multi-expert Woodbury/Cholesky ridge refit carving audits, controlled Sub-1 GB (536-586 MB INT4) epistemic agent cores (93.8% audited live multi-turn score) with 0.05 ms deterministic taint firewalls, and an empirical diagnosis of the teacher-forced vs. free-decode O(1) KV collapse phase transition.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "Lewis, Laeron",
+      "affiliation": "Queen's University",
+      "orcid": "0009-0004-5418-4965"
+    }
+  ],
+  "keywords": [
+    "mechanistic interpretability",
+    "knowledge detachment",
+    "selective unlearning",
+    "generalized Rayleigh quotient",
+    "mixture of experts",
+    "sub-1GB LLM",
+    "epistemic agents",
+    "prompt injection defense",
+    "KV cache compression"
+  ]
+}

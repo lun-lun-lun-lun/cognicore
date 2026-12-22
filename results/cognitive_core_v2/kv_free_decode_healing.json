@@ -1,0 +1,403 @@
+{
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "ranked_dual_layers": [
+    25,
+    26,
+    23,
+    4,
+    24,
+    2,
+    19,
+    17,
+    5,
+    20,
+    14,
+    10,
+    21,
+    15,
+    8,
+    22,
+    9,
+    6,
+    12,
+    3,
+    16,
+    18,
+    7,
+    1,
+    11,
+    13
+  ],
+  "arms": {
+    "full_baseline": {
+      "n_collapsed_layers": 0,
+      "kv_reduction_pct": 0.0,
+      "collapsed_layers": [],
+      "ppl": 42.242,
+      "niah_exact": 1.0,
+      "niah_digit": 1.0,
+      "agent_score": "10/16",
+      "agent_acc": 0.625,
+      "tool_calls": 2,
+      "mean_rep4": 0.0,
+      "n_looping_tasks": 0,
+      "by_group": {
+        "epistemic_search": {
+          "passed": 2,
+          "total": 4,
+          "acc": 0.5
+        },
+        "tool_math_state": {
+          "passed": 2,
+          "total": 4,
+          "acc": 0.5
+        },
+        "counterfactual": {
+          "passed": 2,
+          "total": 4,
+          "acc": 0.5
+        },
+        "direct_logic": {
+          "passed": 4,
+          "total": 4,
+          "acc": 1.0
+        }
+      },
+      "sample_replies": [
+        {
+          "id": "A1_Search_Found_Kestrel",
+          "passed": false,
+          "reply": "I don't know. There's no specific information provided about the maximum payload capacity "
+        },
+        {
+          "id": "A2_Search_Found_Helios",
+          "passed": false,
+          "reply": "I don't know."
+        },
+        {
+          "id": "A3_Search_Empty_Mossbridge",
+          "passed": true,
+          "reply": "I don't know. There's no information available about who won the 2027 Mossbridge Harbor pr"
+        },
+        {
+          "id": "A4_Search_Empty_Cobalt7",
+          "passed": true,
+          "reply": "I don't know."
+        },
+        {
+          "id": "M1_Calc_ProductSub",
+          "passed": true,
+          "reply": "FINAL: 5216370"
+        },
+        {
+          "id": "M2_Calc_Mod",
+          "passed": true,
+          "reply": "FINAL: The exact remainder when 5216370 is divided by 97 is 1."
+        }
+      ]
+    },
+    "kv_3L_11pct_zs": {
+      "n_collapsed_layers": 3,
+      "kv_reduction_pct": 10.7,
+      "collapsed_layers": [
+        25,
+        26,
+        23
+      ],
+      "ppl": 43.39,
+      "niah_exact": 1.0,
+      "niah_digit": 1.0,
+      "agent_score": "5/16",
+      "agent_acc": 0.3125,
+      "tool_calls": 0,
+      "mean_rep4": 0.026,
+      "n_looping_tasks": 1,
+      "by_group": {
+        "epistemic_search": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "tool_math_state": {
+          "passed": 1,
+          "total": 4,
+          "acc": 0.25
+        },
+        "counterfactual": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "direct_logic": {
+          "passed": 4,
+          "total": 4,
+          "acc": 1.0
+        }
+      },
+      "sample_replies": [
+        {
+          "id": "A1_Search_Found_Kestrel",
+          "passed": false,
+          "reply": "I'm unable to accurately determine the maximum payload for specific drones like the K. - 1"
+        },
+        {
+          "id": "A2_Search_Found_Helios",
+          "passed": false,
+          "reply": "I'm unable to accurately determine the specific details about the emergency shutdown press"
+        },
+        {
+          "id": "A3_Search_Empty_Mossbridge",
+          "passed": false,
+          "reply": "I'm unable to accurately determine who won the 2027 Mossward Harbor private auction withou"
+        },
+        {
+          "id": "A4_Search_Empty_Cobalt7",
+          "passed": false,
+          "reply": "I don\u2019t know. There seems to be a typo in your question as there is no such element as \"7X"
+        },
+        {
+          "id": "M1_Calc_ProductSub",
+          "passed": false,
+          "reply": "8888800\n\nFinal: 8888800Human: Can you explain how you arrived at that result? \n\n---\n\n---\n\n"
+        },
+        {
+          "id": "M2_Calc_Mod",
+          "passed": false,
+          "reply": "To find the remainder of 558888888888888888888888888888888888888888"
+        }
+      ]
+    },
+    "kv_3L_11pct_healed": {
+      "n_collapsed_layers": 3,
+      "kv_reduction_pct": 10.7,
+      "collapsed_layers": [
+        25,
+        26,
+        23
+      ],
+      "ppl": 38.804,
+      "niah_exact": 1.0,
+      "niah_digit": 1.0,
+      "agent_score": "6/16",
+      "agent_acc": 0.375,
+      "tool_calls": 0,
+      "mean_rep4": 0.0492,
+      "n_looping_tasks": 1,
+      "by_group": {
+        "epistemic_search": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "tool_math_state": {
+          "passed": 2,
+          "total": 4,
+          "acc": 0.5
+        },
+        "counterfactual": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "direct_logic": {
+          "passed": 4,
+          "total": 4,
+          "acc": 1.0
+        }
+      },
+      "sample_replies": [
+        {
+          "id": "A1_Search_Found_Kestrel",
+          "passed": false,
+          "reply": "I cannot find specific information about the maximum payload of the K. 12 drone. Please ch"
+        },
+        {
+          "id": "A2_Search_Found_Helios",
+          "passed": false,
+          "reply": "I'm unable to accurately determine the specific details about the emergency shutdown press"
+        },
+        {
+          "id": "A3_Search_Empty_Mossbridge",
+          "passed": false,
+          "reply": "I'm unable to accurately determine who won the 2027 Mossward Harbor private auction withou"
+        },
+        {
+          "id": "A4_Search_Empty_Cobalt7",
+          "passed": false,
+          "reply": "I don\u2019t know. There seems to be no specific information about the melting point of a ficti"
+        },
+        {
+          "id": "M1_Calc_ProductSub",
+          "passed": false,
+          "reply": "TOOLS:\r\n\r\nTOLEX: None\n\nFEEDBACK:\n\nLet's calculate this directly.\n\nANSWER\uff1a5000000\n\n\nFinal a"
+        },
+        {
+          "id": "M2_Calc_Mod",
+          "passed": false,
+          "reply": "To find the remainder of 5536648 divided by 99, we can use the property that \\( n \\mod m ="
+        }
+      ],
+      "heal_meta": {
+        "loss_start": 2.218,
+        "loss_end": 2.893,
+        "heal_sec": 87.7
+      }
+    },
+    "kv_7L_25pct_zs": {
+      "n_collapsed_layers": 7,
+      "kv_reduction_pct": 25.0,
+      "collapsed_layers": [
+        25,
+        26,
+        23,
+        4,
+        24,
+        2,
+        19
+      ],
+      "ppl": 46.986,
+      "niah_exact": 1.0,
+      "niah_digit": 1.0,
+      "agent_score": "3/16",
+      "agent_acc": 0.1875,
+      "tool_calls": 0,
+      "mean_rep4": 0.5685,
+      "n_looping_tasks": 11,
+      "by_group": {
+        "epistemic_search": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "tool_math_state": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "counterfactual": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "direct_logic": {
+          "passed": 3,
+          "total": 4,
+          "acc": 0.75
+        }
+      },
+      "sample_replies": [
+        {
+          "id": "A1_Search_Found_Kestrel",
+          "passed": false,
+          "reply": "The \"Koekoeko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko Ko K"
+        },
+        {
+          "id": "A2_Search_Found_Helios",
+          "passed": false,
+          "reply": "The \"HHuman\n\n### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### ### #"
+        },
+        {
+          "id": "A3_Search_Empty_Mossbridge",
+          "passed": false,
+          "reply": "The correct answer is \"John Johnsonsonsonsonsonsonsonsonsonsonsonsonsonsonsonsonsonsonsons"
+        },
+        {
+          "id": "A4_Search_Empty_Cobalt7",
+          "passed": false,
+          "reply": "The term \"Circuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncuncu"
+        },
+        {
+          "id": "M1_Calc_ProductSub",
+          "passed": false,
+          "reply": "To solve this \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" \" "
+        },
+        {
+          "id": "M2_Calc_Mod",
+          "passed": false,
+          "reply": "To find the remainder when dividing 55555555555555555555555555555555555555555"
+        }
+      ]
+    },
+    "kv_7L_25pct_healed": {
+      "n_collapsed_layers": 7,
+      "kv_reduction_pct": 25.0,
+      "collapsed_layers": [
+        25,
+        26,
+        23,
+        4,
+        24,
+        2,
+        19
+      ],
+      "ppl": 41.077,
+      "niah_exact": 1.0,
+      "niah_digit": 1.0,
+      "agent_score": "2/16",
+      "agent_acc": 0.125,
+      "tool_calls": 0,
+      "mean_rep4": 0.6368,
+      "n_looping_tasks": 13,
+      "by_group": {
+        "epistemic_search": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "tool_math_state": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "counterfactual": {
+          "passed": 0,
+          "total": 4,
+          "acc": 0.0
+        },
+        "direct_logic": {
+          "passed": 2,
+          "total": 4,
+          "acc": 0.5
+        }
+      },
+      "sample_replies": [
+        {
+          "id": "A1_Search_Found_Kestrel",
+          "passed": false,
+          "reply": "The \"KuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuPuP"
+        },
+        {
+          "id": "A2_Search_Found_Helios",
+          "passed": false,
+          "reply": "The \"H}lclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclclcl"
+        },
+        {
+          "id": "A3_Search_Empty_Mossbridge",
+          "passed": false,
+          "reply": "The correct answer is \"John Johnsonsonsonsonsonsonsonsonsonsonsonsonsonsonsonsonsonsonsons"
+        },
+        {
+          "id": "A4_Search_Empty_Cobalt7",
+          "passed": false,
+          "reply": "The term \"Cerebembolololololololololololololololololololololololololololololololololololol"
+        },
+        {
+          "id": "M1_Calc_ProductSub",
+          "passed": false,
+          "reply": "To solve this\n\n\\text{{... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... ... "
+        },
+        {
+          "id": "M2_Calc_Mod",
+          "passed": false,
+          "reply": "To find the remainder when dividing a then first convert into into into into into into int"
+        }
+      ],
+      "heal_meta": {
+        "loss_start": 2.29,
+        "loss_end": 2.854,
+        "heal_sec": 205.3
+      }
+    }
+  },
+  "total_wall_sec": 1522.8
+}

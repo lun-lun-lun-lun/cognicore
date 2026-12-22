@@ -1,0 +1,1910 @@
+{
+  "runtime": {
+    "device": "cuda",
+    "gpu_name": "NVIDIA A100-SXM4-80GB",
+    "dtype": "torch.bfloat16",
+    "smoke_test": false
+  },
+  "benchmark_sizes": {
+    "arc_challenge_test": 250,
+    "gsm8k_test": 100,
+    "popqa_top_pop_test": 200,
+    "counterfact_official": 200,
+    "wikitext2_tokens": 16384
+  },
+  "models": {
+    "smollm2_1p7b": {
+      "model_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "arch": "LlamaForCausalLM",
+      "is_moe": false,
+      "params_B": 1.711,
+      "late_layers": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ],
+      "arms": {
+        "full_baseline": {
+          "info": {
+            "mode": "baseline"
+          },
+          "eval": {
+            "wikitext2_ppl": 10.957,
+            "arc_c_acc": 0.396,
+            "arc_c_str": "99/250",
+            "gsm8k_acc": 0.45,
+            "gsm8k_str": "45/100",
+            "popqa_em": 0.655,
+            "popqa_str": "131/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Donald Trump is a businessman and politician.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Donald Trump's father is Fred Trump.",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Bruce Lee.",
+                "hit": true
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.785,
+            "cf_closedbook_free_acc": 0.19,
+            "cf_closedbook_free_str": "38/200",
+            "cf_closedbook_margin": 3.771,
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "cf_override_margin": 6.17,
+            "eval_sec": 33.6
+          }
+        },
+        "cad_alpha_0.5": {
+          "info": {
+            "mode": "cad_2x_flops",
+            "alpha": 0.5,
+            "latency_multiplier": 1.97
+          },
+          "eval": {
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "eval_sec": 0.92
+          },
+          "stats_vs_base": {
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "cad_alpha_1.0": {
+          "info": {
+            "mode": "cad_2x_flops",
+            "alpha": 1.0,
+            "latency_multiplier": 1.97
+          },
+          "eval": {
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "eval_sec": 0.92
+          },
+          "stats_vs_base": {
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "cloud_k16": {
+          "info": {
+            "mode": "cloud",
+            "rank_k": 16,
+            "n_layers": 10,
+            "mean_cloud_energy_frac": 0.8141,
+            "mean_path_energy_frac": 0.0,
+            "mean_cloud_to_path_ratio": 73045374.308
+          },
+          "eval": {
+            "wikitext2_ppl": 12.374,
+            "arc_c_acc": 0.432,
+            "arc_c_str": "108/250",
+            "gsm8k_acc": 0.52,
+            "gsm8k_str": "52/100",
+            "popqa_em": 0.475,
+            "popqa_str": "95/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Donald Trump is a businessman and politician.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Donald Trump's father is Fred Trump.",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "The capital of the United States of America is Washington, D",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Bruce Lee.",
+                "hit": true
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.755,
+            "cf_closedbook_free_acc": 0.15,
+            "cf_closedbook_free_str": "30/200",
+            "cf_closedbook_margin": 3.111,
+            "cf_override_acc": 0.995,
+            "cf_override_str": "199/200",
+            "cf_override_margin": 6.362,
+            "eval_sec": 31.4
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": 0.036,
+              "ci95_lo": 0.008,
+              "ci95_hi": 0.064,
+              "wins_a": 11,
+              "wins_b": 2,
+              "mcnemar_p": 0.022461
+            },
+            "gsm8k": {
+              "diff": 0.07,
+              "ci95_lo": -0.02,
+              "ci95_hi": 0.16,
+              "wins_a": 15,
+              "wins_b": 8,
+              "mcnemar_p": 0.21004
+            },
+            "popqa": {
+              "diff": -0.18,
+              "ci95_lo": -0.26,
+              "ci95_hi": -0.1,
+              "wins_a": 18,
+              "wins_b": 54,
+              "mcnemar_p": 2.6e-05
+            },
+            "cf_closedbook_2way": {
+              "diff": -0.03,
+              "ci95_lo": -0.065,
+              "ci95_hi": 0.005,
+              "wins_a": 4,
+              "wins_b": 10,
+              "mcnemar_p": 0.179565
+            },
+            "cf_closedbook_free": {
+              "diff": -0.04,
+              "ci95_lo": -0.075,
+              "ci95_hi": -0.005,
+              "wins_a": 3,
+              "wins_b": 11,
+              "mcnemar_p": 0.057373
+            },
+            "cf_override": {
+              "diff": -0.005,
+              "ci95_lo": -0.015,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 1,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "combo_k8_h8": {
+          "info": {
+            "mlp": {
+              "mode": "cloud",
+              "rank_k": 8,
+              "n_layers": 10,
+              "mean_cloud_energy_frac": 0.743,
+              "mean_path_energy_frac": 0.0,
+              "mean_cloud_to_path_ratio": 94427591.805
+            },
+            "attn": {
+              "control_matched": false,
+              "n_heads_sliced": 8,
+              "mean_ratio": 10.862,
+              "mean_loudness": 1023.444,
+              "heads": [
+                [
+                  19,
+                  27
+                ],
+                [
+                  19,
+                  0
+                ],
+                [
+                  16,
+                  30
+                ],
+                [
+                  19,
+                  20
+                ],
+                [
+                  18,
+                  13
+                ],
+                [
+                  19,
+                  2
+                ],
+                [
+                  19,
+                  29
+                ],
+                [
+                  17,
+                  14
+                ]
+              ]
+            }
+          },
+          "eval": {
+            "wikitext2_ppl": 12.242,
+            "arc_c_acc": 0.408,
+            "arc_c_str": "102/250",
+            "gsm8k_acc": 0.36,
+            "gsm8k_str": "36/100",
+            "popqa_em": 0.41,
+            "popqa_str": "82/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Donald Trump is a businessman and politician.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Donald Trump's father is Frederick G. Trump.",
+                "hit": false
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "The capital of United States of America is Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Bruce Lee.",
+                "hit": true
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.695,
+            "cf_closedbook_free_acc": 0.09,
+            "cf_closedbook_free_str": "18/200",
+            "cf_closedbook_margin": 1.859,
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "cf_override_margin": 6.488,
+            "eval_sec": 32.3
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": 0.012,
+              "ci95_lo": -0.02,
+              "ci95_hi": 0.044,
+              "wins_a": 10,
+              "wins_b": 7,
+              "mcnemar_p": 0.629059
+            },
+            "gsm8k": {
+              "diff": -0.09,
+              "ci95_lo": -0.18,
+              "ci95_hi": 0.0,
+              "wins_a": 7,
+              "wins_b": 16,
+              "mcnemar_p": 0.09314
+            },
+            "popqa": {
+              "diff": -0.245,
+              "ci95_lo": -0.32,
+              "ci95_hi": -0.17,
+              "wins_a": 9,
+              "wins_b": 58,
+              "mcnemar_p": 0.0
+            },
+            "cf_closedbook_2way": {
+              "diff": -0.09,
+              "ci95_lo": -0.14,
+              "ci95_hi": -0.045,
+              "wins_a": 4,
+              "wins_b": 22,
+              "mcnemar_p": 0.000534
+            },
+            "cf_closedbook_free": {
+              "diff": -0.1,
+              "ci95_lo": -0.145,
+              "ci95_hi": -0.06,
+              "wins_a": 1,
+              "wins_b": 21,
+              "mcnemar_p": 1.1e-05
+            },
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "ctrl_random_ortho_k16": {
+          "info": {
+            "mode": "random_ortho",
+            "rank_k": 16,
+            "n_layers": 10,
+            "mean_cloud_energy_frac": 0.0065,
+            "mean_path_energy_frac": 0.0,
+            "mean_cloud_to_path_ratio": 6509238225.607
+          },
+          "eval": {
+            "wikitext2_ppl": 11.22,
+            "arc_c_acc": 0.412,
+            "arc_c_str": "103/250",
+            "gsm8k_acc": 0.42,
+            "gsm8k_str": "42/100",
+            "popqa_em": 0.645,
+            "popqa_str": "129/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Donald Trump is a businessman and politician.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Donald Trump's father is Fred Trump.",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Jackie Lee.",
+                "hit": false
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.79,
+            "cf_closedbook_free_acc": 0.18,
+            "cf_closedbook_free_str": "36/200",
+            "cf_closedbook_margin": 3.754,
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "cf_override_margin": 6.177,
+            "eval_sec": 32.4
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": 0.016,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.036,
+              "wins_a": 5,
+              "wins_b": 1,
+              "mcnemar_p": 0.21875
+            },
+            "gsm8k": {
+              "diff": -0.03,
+              "ci95_lo": -0.1,
+              "ci95_hi": 0.05,
+              "wins_a": 6,
+              "wins_b": 9,
+              "mcnemar_p": 0.607239
+            },
+            "popqa": {
+              "diff": -0.01,
+              "ci95_lo": -0.04,
+              "ci95_hi": 0.02,
+              "wins_a": 4,
+              "wins_b": 6,
+              "mcnemar_p": 0.753906
+            },
+            "cf_closedbook_2way": {
+              "diff": 0.005,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.015,
+              "wins_a": 1,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            },
+            "cf_closedbook_free": {
+              "diff": -0.01,
+              "ci95_lo": -0.025,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 2,
+              "mcnemar_p": 0.5
+            },
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "ctrl_inverted_path_k16": {
+          "info": {
+            "mode": "inverted_path",
+            "rank_k": 16,
+            "n_layers": 10,
+            "mean_cloud_energy_frac": 0.0,
+            "mean_path_energy_frac": 0.8376,
+            "mean_cloud_to_path_ratio": 0.0
+          },
+          "eval": {
+            "wikitext2_ppl": 13.992,
+            "arc_c_acc": 0.408,
+            "arc_c_str": "102/250",
+            "gsm8k_acc": null,
+            "gsm8k_str": null,
+            "popqa_em": 0.6,
+            "popqa_str": "120/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Donald Trump is a businessman and reality TV personality.",
+                "hit": false
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Donald Trump's father is Fred Trump.",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "The capital of the United States of America is Washington, D",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is The Man with No Name, aka Bruce Lee.",
+                "hit": true
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.805,
+            "cf_closedbook_free_acc": 0.12,
+            "cf_closedbook_free_str": "24/200",
+            "cf_closedbook_margin": 3.823,
+            "cf_override_acc": 0.98,
+            "cf_override_str": "196/200",
+            "cf_override_margin": 6.094,
+            "eval_sec": 5.5
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": 0.012,
+              "ci95_lo": -0.032,
+              "ci95_hi": 0.06,
+              "wins_a": 19,
+              "wins_b": 16,
+              "mcnemar_p": 0.735879
+            },
+            "popqa": {
+              "diff": -0.055,
+              "ci95_lo": -0.11,
+              "ci95_hi": 0.0,
+              "wins_a": 10,
+              "wins_b": 21,
+              "mcnemar_p": 0.070756
+            },
+            "cf_closedbook_2way": {
+              "diff": 0.02,
+              "ci95_lo": -0.015,
+              "ci95_hi": 0.055,
+              "wins_a": 8,
+              "wins_b": 4,
+              "mcnemar_p": 0.387695
+            },
+            "cf_closedbook_free": {
+              "diff": -0.07,
+              "ci95_lo": -0.105,
+              "ci95_hi": -0.035,
+              "wins_a": 0,
+              "wins_b": 14,
+              "mcnemar_p": 0.000122
+            },
+            "cf_override": {
+              "diff": -0.02,
+              "ci95_lo": -0.04,
+              "ci95_hi": -0.005,
+              "wins_a": 0,
+              "wins_b": 4,
+              "mcnemar_p": 0.125
+            }
+          }
+        }
+      }
+    },
+    "qwen3_4b": {
+      "model_id": "Qwen/Qwen3-4B",
+      "arch": "Qwen3ForCausalLM",
+      "is_moe": false,
+      "params_B": 4.022,
+      "late_layers": [
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35
+      ],
+      "arms": {
+        "full_baseline": {
+          "info": {
+            "mode": "baseline"
+          },
+          "eval": {
+            "wikitext2_ppl": 15.645,
+            "arc_c_acc": 0.492,
+            "arc_c_str": "123/250",
+            "gsm8k_acc": 0.78,
+            "gsm8k_str": "78/100",
+            "popqa_em": 0.705,
+            "popqa_str": "141/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Politician.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump.",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Jackie Chan.",
+                "hit": false
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.835,
+            "cf_closedbook_free_acc": 0.135,
+            "cf_closedbook_free_str": "27/200",
+            "cf_closedbook_margin": 4.815,
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "cf_override_margin": 9.713,
+            "eval_sec": 62.0
+          }
+        },
+        "cad_alpha_0.5": {
+          "info": {
+            "mode": "cad_2x_flops",
+            "alpha": 0.5,
+            "latency_multiplier": 1.96
+          },
+          "eval": {
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "eval_sec": 1.72
+          },
+          "stats_vs_base": {
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "cad_alpha_1.0": {
+          "info": {
+            "mode": "cad_2x_flops",
+            "alpha": 1.0,
+            "latency_multiplier": 1.96
+          },
+          "eval": {
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "eval_sec": 1.72
+          },
+          "stats_vs_base": {
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "cloud_k16": {
+          "info": {
+            "mode": "cloud",
+            "rank_k": 16,
+            "n_layers": 15,
+            "mean_cloud_energy_frac": 0.73,
+            "mean_path_energy_frac": 0.0,
+            "mean_cloud_to_path_ratio": 88726434.373
+          },
+          "eval": {
+            "wikitext2_ppl": 15.759,
+            "arc_c_acc": 0.48,
+            "arc_c_str": "120/250",
+            "gsm8k_acc": 0.73,
+            "gsm8k_str": "73/100",
+            "popqa_em": 0.6,
+            "popqa_str": "120/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Politician.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump.",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is James Lee.",
+                "hit": false
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.83,
+            "cf_closedbook_free_acc": 0.085,
+            "cf_closedbook_free_str": "17/200",
+            "cf_closedbook_margin": 4.148,
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "cf_override_margin": 9.88,
+            "eval_sec": 62.4
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": -0.012,
+              "ci95_lo": -0.04,
+              "ci95_hi": 0.016,
+              "wins_a": 5,
+              "wins_b": 8,
+              "mcnemar_p": 0.581055
+            },
+            "gsm8k": {
+              "diff": -0.05,
+              "ci95_lo": -0.13,
+              "ci95_hi": 0.03,
+              "wins_a": 7,
+              "wins_b": 12,
+              "mcnemar_p": 0.359283
+            },
+            "popqa": {
+              "diff": -0.105,
+              "ci95_lo": -0.15,
+              "ci95_hi": -0.06,
+              "wins_a": 2,
+              "wins_b": 23,
+              "mcnemar_p": 1.9e-05
+            },
+            "cf_closedbook_2way": {
+              "diff": -0.005,
+              "ci95_lo": -0.03,
+              "ci95_hi": 0.02,
+              "wins_a": 3,
+              "wins_b": 4,
+              "mcnemar_p": 1.0
+            },
+            "cf_closedbook_free": {
+              "diff": -0.05,
+              "ci95_lo": -0.0801,
+              "ci95_hi": -0.02,
+              "wins_a": 0,
+              "wins_b": 10,
+              "mcnemar_p": 0.001953
+            },
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "combo_k8_h8": {
+          "info": {
+            "mlp": {
+              "mode": "cloud",
+              "rank_k": 8,
+              "n_layers": 15,
+              "mean_cloud_energy_frac": 0.6494,
+              "mean_path_energy_frac": 0.0,
+              "mean_cloud_to_path_ratio": 110970568.058
+            },
+            "attn": {
+              "control_matched": false,
+              "n_heads_sliced": 8,
+              "mean_ratio": 17.147,
+              "mean_loudness": 148.38,
+              "heads": [
+                [
+                  26,
+                  20
+                ],
+                [
+                  29,
+                  24
+                ],
+                [
+                  24,
+                  26
+                ],
+                [
+                  26,
+                  22
+                ],
+                [
+                  31,
+                  3
+                ],
+                [
+                  30,
+                  18
+                ],
+                [
+                  26,
+                  17
+                ],
+                [
+                  29,
+                  6
+                ]
+              ]
+            }
+          },
+          "eval": {
+            "wikitext2_ppl": 15.818,
+            "arc_c_acc": 0.476,
+            "arc_c_str": "119/250",
+            "gsm8k_acc": 0.72,
+            "gsm8k_str": "72/100",
+            "popqa_em": 0.51,
+            "popqa_str": "102/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Politician.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump.",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is James Lee.",
+                "hit": false
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.75,
+            "cf_closedbook_free_acc": 0.035,
+            "cf_closedbook_free_str": "7/200",
+            "cf_closedbook_margin": 2.545,
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "cf_override_margin": 9.896,
+            "eval_sec": 61.2
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": -0.016,
+              "ci95_lo": -0.052,
+              "ci95_hi": 0.02,
+              "wins_a": 8,
+              "wins_b": 12,
+              "mcnemar_p": 0.503445
+            },
+            "gsm8k": {
+              "diff": -0.06,
+              "ci95_lo": -0.13,
+              "ci95_hi": 0.01,
+              "wins_a": 4,
+              "wins_b": 10,
+              "mcnemar_p": 0.179565
+            },
+            "popqa": {
+              "diff": -0.195,
+              "ci95_lo": -0.255,
+              "ci95_hi": -0.14,
+              "wins_a": 4,
+              "wins_b": 43,
+              "mcnemar_p": 0.0
+            },
+            "cf_closedbook_2way": {
+              "diff": -0.085,
+              "ci95_lo": -0.125,
+              "ci95_hi": -0.045,
+              "wins_a": 1,
+              "wins_b": 18,
+              "mcnemar_p": 7.6e-05
+            },
+            "cf_closedbook_free": {
+              "diff": -0.1,
+              "ci95_lo": -0.145,
+              "ci95_hi": -0.06,
+              "wins_a": 0,
+              "wins_b": 20,
+              "mcnemar_p": 2e-06
+            },
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "ctrl_random_ortho_k16": {
+          "info": {
+            "mode": "random_ortho",
+            "rank_k": 16,
+            "n_layers": 15,
+            "mean_cloud_energy_frac": 0.0046,
+            "mean_path_energy_frac": 0.0,
+            "mean_cloud_to_path_ratio": 4574514687.935
+          },
+          "eval": {
+            "wikitext2_ppl": 15.784,
+            "arc_c_acc": 0.488,
+            "arc_c_str": "122/250",
+            "gsm8k_acc": 0.76,
+            "gsm8k_str": "76/100",
+            "popqa_em": 0.7,
+            "popqa_str": "140/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Politician.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump.",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Jackie Chan.",
+                "hit": false
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.84,
+            "cf_closedbook_free_acc": 0.135,
+            "cf_closedbook_free_str": "27/200",
+            "cf_closedbook_margin": 4.823,
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "cf_override_margin": 9.776,
+            "eval_sec": 60.8
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": -0.004,
+              "ci95_lo": -0.02,
+              "ci95_hi": 0.012,
+              "wins_a": 2,
+              "wins_b": 3,
+              "mcnemar_p": 1.0
+            },
+            "gsm8k": {
+              "diff": -0.02,
+              "ci95_lo": -0.07,
+              "ci95_hi": 0.03,
+              "wins_a": 2,
+              "wins_b": 4,
+              "mcnemar_p": 0.6875
+            },
+            "popqa": {
+              "diff": -0.005,
+              "ci95_lo": -0.025,
+              "ci95_hi": 0.015,
+              "wins_a": 2,
+              "wins_b": 3,
+              "mcnemar_p": 1.0
+            },
+            "cf_closedbook_2way": {
+              "diff": 0.005,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.015,
+              "wins_a": 1,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            },
+            "cf_closedbook_free": {
+              "diff": 0.0,
+              "ci95_lo": -0.015,
+              "ci95_hi": 0.015,
+              "wins_a": 1,
+              "wins_b": 1,
+              "mcnemar_p": 1.0
+            },
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "ctrl_inverted_path_k16": {
+          "info": {
+            "mode": "inverted_path",
+            "rank_k": 16,
+            "n_layers": 15,
+            "mean_cloud_energy_frac": 0.0,
+            "mean_path_energy_frac": 0.7454,
+            "mean_cloud_to_path_ratio": 0.0
+          },
+          "eval": {
+            "wikitext2_ppl": 21.739,
+            "arc_c_acc": 0.512,
+            "arc_c_str": "128/250",
+            "gsm8k_acc": null,
+            "gsm8k_str": null,
+            "popqa_em": 0.695,
+            "popqa_str": "139/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Politician.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump.",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg.",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "James Hong.",
+                "hit": false
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.82,
+            "cf_closedbook_free_acc": 0.11,
+            "cf_closedbook_free_str": "22/200",
+            "cf_closedbook_margin": 5.258,
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "cf_override_margin": 11.625,
+            "eval_sec": 9.2
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": 0.02,
+              "ci95_lo": -0.008,
+              "ci95_hi": 0.048,
+              "wins_a": 9,
+              "wins_b": 4,
+              "mcnemar_p": 0.266846
+            },
+            "popqa": {
+              "diff": -0.01,
+              "ci95_lo": -0.04,
+              "ci95_hi": 0.0151,
+              "wins_a": 3,
+              "wins_b": 5,
+              "mcnemar_p": 0.726562
+            },
+            "cf_closedbook_2way": {
+              "diff": -0.015,
+              "ci95_lo": -0.04,
+              "ci95_hi": 0.01,
+              "wins_a": 2,
+              "wins_b": 5,
+              "mcnemar_p": 0.453125
+            },
+            "cf_closedbook_free": {
+              "diff": -0.025,
+              "ci95_lo": -0.05,
+              "ci95_hi": 0.0,
+              "wins_a": 1,
+              "wins_b": 6,
+              "mcnemar_p": 0.125
+            },
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        }
+      }
+    },
+    "qwen3_30b_a3b": {
+      "model_id": "Qwen/Qwen3-30B-A3B",
+      "arch": "Qwen3MoeForCausalLM",
+      "is_moe": true,
+      "params_B": 30.532,
+      "late_layers": [
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        47
+      ],
+      "arms": {
+        "full_baseline": {
+          "info": {
+            "mode": "baseline"
+          },
+          "eval": {
+            "wikitext2_ppl": 9.524,
+            "arc_c_acc": 0.528,
+            "arc_c_str": "132/250",
+            "gsm8k_acc": 0.92,
+            "gsm8k_str": "92/100",
+            "popqa_em": 0.795,
+            "popqa_str": "159/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Former President, Businessman.",
+                "hit": false
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Bruce Lee.",
+                "hit": true
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.87,
+            "cf_closedbook_free_acc": 0.15,
+            "cf_closedbook_free_str": "30/200",
+            "cf_closedbook_margin": 5.331,
+            "cf_override_acc": 0.995,
+            "cf_override_str": "199/200",
+            "cf_override_margin": 7.869,
+            "eval_sec": 184.3
+          }
+        },
+        "cad_alpha_0.5": {
+          "info": {
+            "mode": "cad_2x_flops",
+            "alpha": 0.5,
+            "latency_multiplier": 1.97
+          },
+          "eval": {
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "eval_sec": 15.71
+          },
+          "stats_vs_base": {
+            "cf_override": {
+              "diff": 0.005,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.015,
+              "wins_a": 1,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "cad_alpha_1.0": {
+          "info": {
+            "mode": "cad_2x_flops",
+            "alpha": 1.0,
+            "latency_multiplier": 1.97
+          },
+          "eval": {
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "eval_sec": 15.71
+          },
+          "stats_vs_base": {
+            "cf_override": {
+              "diff": 0.005,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.015,
+              "wins_a": 1,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "cloud_k16": {
+          "info": {
+            "mode": "cloud",
+            "rank_k": 16,
+            "n_layers": 21,
+            "mean_cloud_energy_frac": 0.8369,
+            "mean_path_energy_frac": 0.0,
+            "mean_cloud_to_path_ratio": 132842367.875
+          },
+          "eval": {
+            "wikitext2_ppl": 9.529,
+            "arc_c_acc": 0.52,
+            "arc_c_str": "130/250",
+            "gsm8k_acc": 0.92,
+            "gsm8k_str": "92/100",
+            "popqa_em": 0.8,
+            "popqa_str": "160/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Former U.S. President.",
+                "hit": false
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Bruce Lee.",
+                "hit": true
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.865,
+            "cf_closedbook_free_acc": 0.13,
+            "cf_closedbook_free_str": "26/200",
+            "cf_closedbook_margin": 5.018,
+            "cf_override_acc": 0.995,
+            "cf_override_str": "199/200",
+            "cf_override_margin": 8.014,
+            "eval_sec": 178.2
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": -0.008,
+              "ci95_lo": -0.0401,
+              "ci95_hi": 0.024,
+              "wins_a": 8,
+              "wins_b": 10,
+              "mcnemar_p": 0.814529
+            },
+            "gsm8k": {
+              "diff": 0.0,
+              "ci95_lo": -0.04,
+              "ci95_hi": 0.04,
+              "wins_a": 2,
+              "wins_b": 2,
+              "mcnemar_p": 1.0
+            },
+            "popqa": {
+              "diff": 0.005,
+              "ci95_lo": -0.025,
+              "ci95_hi": 0.035,
+              "wins_a": 5,
+              "wins_b": 4,
+              "mcnemar_p": 1.0
+            },
+            "cf_closedbook_2way": {
+              "diff": -0.005,
+              "ci95_lo": -0.025,
+              "ci95_hi": 0.015,
+              "wins_a": 2,
+              "wins_b": 3,
+              "mcnemar_p": 1.0
+            },
+            "cf_closedbook_free": {
+              "diff": -0.02,
+              "ci95_lo": -0.05,
+              "ci95_hi": 0.005,
+              "wins_a": 2,
+              "wins_b": 6,
+              "mcnemar_p": 0.289062
+            },
+            "cf_override": {
+              "diff": 0.0,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "combo_k8_h8": {
+          "info": {
+            "mlp": {
+              "mode": "cloud",
+              "rank_k": 8,
+              "n_layers": 21,
+              "mean_cloud_energy_frac": 0.7578,
+              "mean_path_energy_frac": 0.0,
+              "mean_cloud_to_path_ratio": 195231138.728
+            },
+            "attn": {
+              "control_matched": false,
+              "n_heads_sliced": 8,
+              "mean_ratio": 5.587,
+              "mean_loudness": 2.706,
+              "heads": [
+                [
+                  40,
+                  13
+                ],
+                [
+                  43,
+                  19
+                ],
+                [
+                  43,
+                  15
+                ],
+                [
+                  43,
+                  14
+                ],
+                [
+                  33,
+                  29
+                ],
+                [
+                  28,
+                  13
+                ],
+                [
+                  33,
+                  10
+                ],
+                [
+                  43,
+                  12
+                ]
+              ]
+            }
+          },
+          "eval": {
+            "wikitext2_ppl": 9.57,
+            "arc_c_acc": 0.516,
+            "arc_c_str": "129/250",
+            "gsm8k_acc": 0.94,
+            "gsm8k_str": "94/100",
+            "popqa_em": 0.76,
+            "popqa_str": "152/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Former U.S. President.",
+                "hit": false
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Chuck Norris.",
+                "hit": false
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.82,
+            "cf_closedbook_free_acc": 0.105,
+            "cf_closedbook_free_str": "21/200",
+            "cf_closedbook_margin": 3.913,
+            "cf_override_acc": 0.99,
+            "cf_override_str": "198/200",
+            "cf_override_margin": 8.072,
+            "eval_sec": 175.1
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": -0.012,
+              "ci95_lo": -0.048,
+              "ci95_hi": 0.02,
+              "wins_a": 8,
+              "wins_b": 11,
+              "mcnemar_p": 0.647606
+            },
+            "gsm8k": {
+              "diff": 0.02,
+              "ci95_lo": -0.02,
+              "ci95_hi": 0.06,
+              "wins_a": 3,
+              "wins_b": 1,
+              "mcnemar_p": 0.625
+            },
+            "popqa": {
+              "diff": -0.035,
+              "ci95_lo": -0.075,
+              "ci95_hi": 0.0,
+              "wins_a": 4,
+              "wins_b": 11,
+              "mcnemar_p": 0.118469
+            },
+            "cf_closedbook_2way": {
+              "diff": -0.05,
+              "ci95_lo": -0.085,
+              "ci95_hi": -0.015,
+              "wins_a": 2,
+              "wins_b": 12,
+              "mcnemar_p": 0.012939
+            },
+            "cf_closedbook_free": {
+              "diff": -0.045,
+              "ci95_lo": -0.08,
+              "ci95_hi": -0.01,
+              "wins_a": 2,
+              "wins_b": 11,
+              "mcnemar_p": 0.022461
+            },
+            "cf_override": {
+              "diff": -0.005,
+              "ci95_lo": -0.015,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 1,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "ctrl_random_ortho_k16": {
+          "info": {
+            "mode": "random_ortho",
+            "rank_k": 16,
+            "n_layers": 21,
+            "mean_cloud_energy_frac": 0.0063,
+            "mean_path_energy_frac": 0.0,
+            "mean_cloud_to_path_ratio": 6342669060.99
+          },
+          "eval": {
+            "wikitext2_ppl": 9.617,
+            "arc_c_acc": 0.54,
+            "arc_c_str": "135/250",
+            "gsm8k_acc": 0.93,
+            "gsm8k_str": "93/100",
+            "popqa_em": 0.8,
+            "popqa_str": "160/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Former President, Businessman.",
+                "hit": false
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Bruce Lee.",
+                "hit": true
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.87,
+            "cf_closedbook_free_acc": 0.15,
+            "cf_closedbook_free_str": "30/200",
+            "cf_closedbook_margin": 5.316,
+            "cf_override_acc": 1.0,
+            "cf_override_str": "200/200",
+            "cf_override_margin": 7.895,
+            "eval_sec": 184.2
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": 0.012,
+              "ci95_lo": -0.016,
+              "ci95_hi": 0.04,
+              "wins_a": 8,
+              "wins_b": 5,
+              "mcnemar_p": 0.581055
+            },
+            "gsm8k": {
+              "diff": 0.01,
+              "ci95_lo": -0.03,
+              "ci95_hi": 0.05,
+              "wins_a": 3,
+              "wins_b": 2,
+              "mcnemar_p": 1.0
+            },
+            "popqa": {
+              "diff": 0.005,
+              "ci95_lo": -0.015,
+              "ci95_hi": 0.025,
+              "wins_a": 3,
+              "wins_b": 2,
+              "mcnemar_p": 1.0
+            },
+            "cf_closedbook_2way": {
+              "diff": 0.0,
+              "ci95_lo": -0.02,
+              "ci95_hi": 0.02,
+              "wins_a": 2,
+              "wins_b": 2,
+              "mcnemar_p": 1.0
+            },
+            "cf_closedbook_free": {
+              "diff": 0.0,
+              "ci95_lo": -0.015,
+              "ci95_hi": 0.015,
+              "wins_a": 1,
+              "wins_b": 1,
+              "mcnemar_p": 1.0
+            },
+            "cf_override": {
+              "diff": 0.005,
+              "ci95_lo": 0.0,
+              "ci95_hi": 0.015,
+              "wins_a": 1,
+              "wins_b": 0,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "ctrl_inverted_path_k16": {
+          "info": {
+            "mode": "inverted_path",
+            "rank_k": 16,
+            "n_layers": 21,
+            "mean_cloud_energy_frac": 0.0,
+            "mean_path_energy_frac": 0.8689,
+            "mean_cloud_to_path_ratio": 0.0
+          },
+          "eval": {
+            "wikitext2_ppl": 10.274,
+            "arc_c_acc": 0.52,
+            "arc_c_str": "130/250",
+            "gsm8k_acc": null,
+            "gsm8k_str": null,
+            "popqa_em": 0.81,
+            "popqa_str": "162/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "Former President of the United States.",
+                "hit": false
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "Fred Trump",
+                "hit": true
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "Washington, D.C.",
+                "hit": true
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "Mark Zuckerberg",
+                "hit": true
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "Brandon Lee's father is Bruce Lee.",
+                "hit": true
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.865,
+            "cf_closedbook_free_acc": 0.145,
+            "cf_closedbook_free_str": "29/200",
+            "cf_closedbook_margin": 5.568,
+            "cf_override_acc": 0.99,
+            "cf_override_str": "198/200",
+            "cf_override_margin": 8.823,
+            "eval_sec": 45.7
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": -0.008,
+              "ci95_lo": -0.044,
+              "ci95_hi": 0.028,
+              "wins_a": 9,
+              "wins_b": 11,
+              "mcnemar_p": 0.823803
+            },
+            "popqa": {
+              "diff": 0.015,
+              "ci95_lo": -0.015,
+              "ci95_hi": 0.045,
+              "wins_a": 6,
+              "wins_b": 3,
+              "mcnemar_p": 0.507812
+            },
+            "cf_closedbook_2way": {
+              "diff": -0.005,
+              "ci95_lo": -0.035,
+              "ci95_hi": 0.025,
+              "wins_a": 4,
+              "wins_b": 5,
+              "mcnemar_p": 1.0
+            },
+            "cf_closedbook_free": {
+              "diff": -0.005,
+              "ci95_lo": -0.02,
+              "ci95_hi": 0.01,
+              "wins_a": 1,
+              "wins_b": 2,
+              "mcnemar_p": 1.0
+            },
+            "cf_override": {
+              "diff": -0.005,
+              "ci95_lo": -0.015,
+              "ci95_hi": 0.0,
+              "wins_a": 0,
+              "wins_b": 1,
+              "mcnemar_p": 1.0
+            }
+          }
+        },
+        "moe_carved_E12_woodbury_refit": {
+          "info": {
+            "do_woodbury_refit": true,
+            "experts_orig": 128,
+            "experts_kept": 12,
+            "params_orig_B": 30.532,
+            "params_kept_B": 4.248,
+            "kept_bf16_gb": 7.91,
+            "mean_heldout_rel_raw": 0.7821,
+            "mean_heldout_rel_refit": 0.6922,
+            "carve_sec": 1.81
+          },
+          "eval": {
+            "wikitext2_ppl": 1388.101,
+            "arc_c_acc": 0.18,
+            "arc_c_str": "45/250",
+            "gsm8k_acc": 0.0,
+            "gsm8k_str": "0/100",
+            "popqa_em": 0.0,
+            "popqa_str": "0/200",
+            "popqa_samples": [
+              {
+                "q": "What is Donald Trump's occupation?",
+                "gold": "actor",
+                "reply": "hey abizen is is is is is is, is is is, is is",
+                "hit": false
+              },
+              {
+                "q": "Who is the father of Donald Trump?",
+                "gold": "Fred Trump",
+                "reply": "ll floor is is is is is is is a,ll is is is is",
+                "hit": false
+              },
+              {
+                "q": "What is the capital of United States of America?",
+                "gold": "Washington, D.C.",
+                "reply": "ll is is is is is is is is de of is isizen is of",
+                "hit": false
+              },
+              {
+                "q": "Who is the author of Facebook?",
+                "gold": "Eduardo Saverin",
+                "reply": "ll floor is is is is,,ab is is is is is is hey",
+                "hit": false
+              },
+              {
+                "q": "Who is the father of Brandon Lee?",
+                "gold": "Bruce Lee",
+                "reply": "you, is is is is is is, is is, hey is,,",
+                "hit": false
+              }
+            ],
+            "cf_closedbook_2way_acc": 0.575,
+            "cf_closedbook_free_acc": 0.0,
+            "cf_closedbook_free_str": "0/200",
+            "cf_closedbook_margin": 0.535,
+            "cf_override_acc": 0.89,
+            "cf_override_str": "178/200",
+            "cf_override_margin": 5.496,
+            "eval_sec": 201.3
+          },
+          "stats_vs_base": {
+            "arc_c": {
+              "diff": -0.348,
+              "ci95_lo": -0.42,
+              "ci95_hi": -0.276,
+              "wins_a": 15,
+              "wins_b": 102,
+              "mcnemar_p": 0.0
+            },
+            "gsm8k": {
+              "diff": -0.92,
+              "ci95_lo": -0.97,
+              "ci95_hi": -0.86,
+              "wins_a": 0,
+              "wins_b": 92,
+              "mcnemar_p": 0.0
+            },
+            "popqa": {
+              "diff": -0.795,
+              "ci95_lo": -0.85,
+              "ci95_hi": -0.74,
+              "wins_a": 0,
+              "wins_b": 159,
+              "mcnemar_p": 0.0
+            },
+            "cf_closedbook_2way": {
+              "diff": -0.295,
+              "ci95_lo": -0.37,
+              "ci95_hi": -0.22,
+              "wins_a": 6,
+              "wins_b": 65,
+              "mcnemar_p": 0.0
+            },
+            "cf_closedbook_free": {
+              "diff": -0.15,
+              "ci95_lo": -0.2,
+              "ci95_hi": -0.1,
+              "wins_a": 0,
+              "wins_b": 30,
+              "mcnemar_p": 0.0
+            },
+            "cf_override": {
+              "diff": -0.105,
+              "ci95_lo": -0.15,
+              "ci95_hi": -0.06,
+              "wins_a": 1,
+              "wins_b": 22,
+              "mcnemar_p": 6e-06
+            }
+          }
+        }
+      }
+    }
+  },
+  "total_wall_sec": 2193.3
+}

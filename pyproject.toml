@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cognicore"
+version = "0.1.0"
+description = "0-SGD Rayleigh Cloud Detachment, Sub-1 GB Epistemic Cognitive Cores, Matched-RAM MoE Carving Audits, and Free-Decode KV Diagnostics across 1.5B-30.5B LLMs."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Laeron Lewis" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "torch>=2.2",
+    "transformers>=4.46",
+    "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+benchmarks = ["datasets>=2.19"]
+
+[tool.setuptools.packages.find]
+include = ["cognitive_core*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
