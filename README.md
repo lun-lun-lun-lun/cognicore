@@ -54,6 +54,18 @@ Discovering just **`k = 16` (`0.625%–1.04%` of hidden dimensions)** generalize
 
 - Collapsing `7/28` (`-25.0%`) attention layers of `Qwen2.5-1.5B` to `ZeroBulkO1SinkWaveAttention` + KL Merged LoRA **beats baseline teacher-forced PPL (`41.08 < 42.24`) and scores `100%` NIAH**, yet enters greedy repetition loops during free `model.generate(use_cache=True)` decoding (`rep4 = 0.637`, `13/16` looping tasks)—exposing a major blind spot in teacher-forced-only KV compression evaluations.
 
+### 5. Zero-SGD `Correction History` (`352 B`) & Paired Pentanomial `SPRT` Evaluation
+- **`CorrectionHistoryTable` (`cognitive_core/correction_history.py`, `352 bytes`, `0` SGD):** Maps every prompt onto a coarse 6-bit structural signature (never raw prompt strings, preventing test memorization) to correct tool-routing errors without gradient updates. On live `Qwen2.5-1.5B-Instruct`, pairing `cloud_k16` with `Correction History` raises audited multi-turn agent accuracy from **`10/16` (`62.5%`, `25.0%` tool routing) → `13/16` (`81.25%`, `87.5%` tool routing)** with zero backprop, while a randomized control table drops to `9/16` (`56.25%`).
+- **Paired Pentanomial SPRT (`cognitive_core/sprt_eval.py`):** Stockfish-inspired sequential hypothesis testing cuts V4 public benchmark evaluation cost by **`68.0%`** across all 18 replays (and `40.0%` live on `Qwen2.5-1.5B`) while preserving exact `ACCEPT_H1` / `ACCEPT_H0` statistical verdicts.
+
+---
+
+## Related Work, Honest Limitations & Disclosure
+
+- **Positioning vs. Prior Art:** Prior work established MLP factual key-value storage (`Geva et al. 2021`, `ROME`/`MEMIT`), closed-form linear concept erasure (`LEACE`, NeurIPS 2023), and null-space constrained single-fact editing (`AlphaEdit`, ICLR 2025). `CogniCore` focuses specifically on **global contrastive Rayleigh trivia-vs-reasoning detachment** (`32` prompts, `0` SGD, `1.00×` speed across `1.5B → 30.5B` 128-expert MoEs) and explicitly charts the empirical boundaries where `0`-SGD linear carving fails.
+- **Honest Limitations:** (1) On `128`-expert `Qwen3-30B-A3B`, chat-formatted `PopQA` routes around `k=16` (`-3.5%`) even as declarative trivia drops `-36.7%`; (2) `0`-SGD MoE expert carving (even with exact Woodbury refit) collapses vs. smaller native dense/INT4 models; (3) `-25%` whole-layer $O(1)$ KV collapse triggers free-decode repetition loops despite improved teacher-forced PPL.
+- **AI Assistance Disclosure:** AI coding and writing assistants were used during implementation, experiment orchestration, and documentation drafting. All experimental controls, unit tests, and reported numbers were audited directly against committed code and raw JSON logs by the author, who takes full responsibility for all claims.
+
 ---
 
 ## Repository Structure
@@ -64,26 +76,30 @@ cognicore/
     route_detachment.py        # 0-SGD generalized-Rayleigh Cloud detachment, MoE Woodbury refit, head slicing
     pruning_lab.py             # INT4-g64 rate-distortion quantization, Cholesky W_down refit, merged LoRA
     epistemic_agent.py         # Multi-turn epistemic agent, ZeroBulkTaintAutomaton, anti-shortcut grader
+    correction_history.py      # 352-byte 0-SGD structural Correction History routing table
+    sprt_eval.py               # Paired pentanomial SPRT early-stopping benchmark evaluator
     benchmarks.py              # V1 strictly zero-overlap discovery vs. held-out suites
     benchmarks_v2.py           # V2 152-item zero-overlap suite + paired bootstrap & exact McNemar stats
     compat/                    # Self-contained LoRA wrapper, 0-param Z_2/S_5 algebraic core, O(1) KV surgery
   paper/
-    paper_cognicore.tex        # Overleaf / arXiv / ICML-ready LaTeX preprint
-    references.bib             # Complete BibTeX bibliography
+    paper_cognicore.tex        # Overleaf / arXiv / COLM-ready LaTeX preprint
+    references.bib             # Complete BibTeX bibliography (incl. ROME, MEMIT, LEACE, AlphaEdit)
   scripts/
     run_public_benchmarks_v4.py
     run_cloud_moe_and_qlora_v3.py
     run_sub1gb_qlora_clean_ab.py
     run_p2_cross_family_v2.py
     run_kv_free_decode_healing.py
+    run_apex7_cognicore_ab.py
     run_cognitive_core_study.py
     plot_public_benchmarks_v4.py
     plot_cognitive_core_v3.py
     plot_cognitive_core_v2.py
-  results/                     # Complete verified JSON logs & publication figures (V1-V4)
+  results/                     # Complete verified JSON logs & publication figures (V1-V4 + Apex 7)
   docs/                        # Complete V1-V4 technical A/B reports
   tests/
     test_cognitive_core.py     # Unit tests for zero-overlap hygiene, Rayleigh math, taint firewall, grader
+    test_apex7_integration.py  # Unit tests for Correction History anti-memorization & Pentanomial SPRT
 ```
 
 ## Quickstart

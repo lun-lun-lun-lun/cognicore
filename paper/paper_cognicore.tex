@@ -23,7 +23,7 @@
   Code \& Data: \href{https://github.com/lun-lun-lun-lun/cognicore}{\texttt{github.com/lun-lun-lun-lun/cognicore}}
 }
 
-\date{December 22, 2026}
+\date{December 24, 2026}
 
 \begin{document}
 \maketitle
@@ -45,6 +45,9 @@ We conduct a four-stage controlled empirical investigation (V1--V4) across 6 pre
   \item \textbf{Honest Mechanistic \& Compression Boundaries (Sections~\ref{sec:v4}--\ref{sec:kv}):} We establish (i)~a \emph{scale-dependent format-bypass law} on 128-expert \texttt{Qwen3-30B-A3B}, (ii)~a decisive matched-RAM refutation of 0-SGD dense and Woodbury-refit MoE carving against smaller native INT4/dense models, and (iii)~a sharp \emph{teacher-forced vs.\ free-decode phase transition} in $-25\%$ whole-layer $O(1)$ KV collapse.
   \item \textbf{Sub-1 GB Epistemic Core + Deterministic Taint Security (Section~\ref{sec:sub1gb}):} A controlled A10G A/B resolving a LoRA prior confounder to deliver 536--586~MB INT4 MLP epistemic cores achieving \textbf{15/16 (93.8\%)} audited multi-turn tool mastery and \textbf{0/4} web prompt-injection breaches at \textbf{0.05 ms} overhead.
 \end{enumerate}
+
+\paragraph{Related Work \& Positioning.}
+Prior mechanistic interpretability work established that Transformer MLPs act as associative factual memories (\texttt{ROME}/\texttt{MEMIT})~\cite{geva2021transformer,meng2022locating,meng2023memit}, derived closed-form linear concept erasure (\texttt{LEACE})~\cite{belrose2023leace}, and projected individual factual weight edits into null spaces to preserve general capabilities (\texttt{AlphaEdit})~\cite{fang2025alphaedit}. \texttt{CogniCore} builds directly on this literature with a distinct focus: rather than editing individual facts or removing a single binary attribute, we solve a contrastive generalized Rayleigh quotient from 32 minimal prompts (0-SGD, $1.00\times$ latency) to damp \emph{global} parametric trivia across $20\times$ parameter scale (including 64- and 128-expert MoEs simultaneously) and map the exact scaling, MoE-carving, and free-decode KV-compression boundaries where linear 0-SGD surgery stops working.
 
 \section{Method: 0-SGD Rayleigh Cloud Detachment \& Woodbury Refit}
 \label{sec:method}
@@ -223,6 +226,13 @@ Finally, we audit whole-layer $O(1)$ KV-cache collapse on \texttt{Qwen2.5-1.5B} 
   \caption{Track 6 KV phase transition: $-25\%$ whole-layer $O(1)$ KV collapse + KL LoRA beats baseline teacher-forced PPL and hits $100\%$ NIAH while collapsing into greedy repetition loops ($\text{rep4}=0.637$) under free autoregressive decoding.}
   \label{fig:kv_phase}
 \end{figure*}
+
+\section{Limitations \& AI Assistance Disclosure}
+\paragraph{Limitations.}
+Three empirical boundaries bound our claims: (1)~on 128-expert \texttt{Qwen3-30B-A3B}, 20 declarative prompts cleanly detach declarative trivia and \texttt{CounterFact} but chat-formatted \texttt{PopQA} routes around $k=16$ ($-3.5\%$), indicating format-matched discovery or higher rank is required at large MoE scale; (2)~physical 0-SGD MoE carving (even with exact joint Woodbury ridge refitting) collapses relative to native 4B dense/INT4 models; and (3)~whole-layer $-25\%$ $O(1)$ KV collapse triggers autoregressive repetition loops despite superhuman teacher-forced PPL and NIAH. Additionally, public benchmark subsets (\texttt{ARC-C} $n=250$, \texttt{GSM8K} $n=100$, \texttt{PopQA} $n=200$, \texttt{CounterFact} $n=200$) and the 16-task audited agent suite are finite; scaling evaluations to full benchmark splits and 70B+ models remains future work.
+
+\paragraph{AI Assistance Disclosure.}
+AI coding and writing assistants were used during software implementation, experiment orchestration, and manuscript drafting. All experimental hypotheses, controls, benchmark executions, unit tests, and numerical claims were audited and verified directly against the committed repository code and raw JSON outputs by the author, who assumes full responsibility for the work.
 
 \section{Conclusion}
 Across 6 pretrained LLMs spanning 5 architectures and $20\times$ scale (1.5B $\to$ 30.5B MoE), static 0-SGD generalized-Rayleigh Cloud detachment ($<1\%$ hidden dims, $1.00\times$ latency) cleanly separates parametric trivia from in-context reasoning, transfers zero-shot to official \texttt{PopQA}, \texttt{CounterFact}, \texttt{ARC-Challenge}, and \texttt{GSM8K} at 1.7B--4B, enables 536--586~MB INT4 epistemic agents at 93.8\% live mastery with 0.05~ms taint security, and exposes three decisive mechanistic limits: format-specific routing bypass in 128-expert 30B MoEs, the superiority of native INT4/dense models over Woodbury-refit MoE carving, and the teacher-forced vs.\ free-decode KV collapse phase transition.
