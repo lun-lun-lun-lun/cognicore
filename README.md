@@ -1,6 +1,7 @@
 # CogniCore: 0-SGD Rayleigh Cloud Detachment, Sub-1 GB Epistemic Cores & Scale-Dependent Routing Boundaries Across 1.5B–30.5B LLMs
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25593328.svg)](https://doi.org/10.5281/zenodo.25593328)
 
 **CogniCore** empirically separates **parametric trivia storage ("Clouds")** from **in-context reasoning ("Paths")** across **6 pretrained language models spanning 5 distinct architectures and `20×` parameter scale (`1.5B → 30.5B` MoE)**—using **zero gradient updates (`0` SGD), zero extra inference parameters, and `1.00×` runtime latency**.
 
@@ -125,6 +126,7 @@ python -u scripts/run_public_benchmarks_v4.py
   month        = dec,
   publisher    = {GitHub / Zenodo},
   version      = {v0.1.0},
-  url          = {https://github.com/lun-lun-lun-lun/cognicore}
+  doi          = {10.5281/zenodo.25593328},
+  url          = {https://doi.org/10.5281/zenodo.25593328}
 }
 ```

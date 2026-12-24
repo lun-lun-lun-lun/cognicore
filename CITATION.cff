@@ -11,6 +11,7 @@ repository-code: "https://github.com/lun-lun-lun-lun/cognicore"
 url: "https://github.com/lun-lun-lun-lun/cognicore"
 license: "MIT"
 version: "0.1.0"
+doi: "10.5281/zenodo.25593328"
 date-released: "2026-12-24"
 keywords:
   - "mechanistic interpretability"
